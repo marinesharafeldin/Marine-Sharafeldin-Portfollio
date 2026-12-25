@@ -80,16 +80,26 @@ dialog header p{margin-top:.35rem}
 .step{display:flex;justify-content:space-between;gap:1rem;padding:0 1.5rem 1.5rem}
 .step button{padding:.6rem 1rem;font-weight:600}
 
+/* ---------- Other highlights ---------- */
+.highlights{padding-top:3rem}
+.highlights h2{font-size:1.5rem}
+.highlights ul{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.5rem}
+.highlights .pic{aspect-ratio:1;border-radius:4px}
+.highlights .hint{left:.4rem;bottom:.4rem;right:auto;max-width:calc(100% - .8rem);font-size:.6875rem;padding:.25rem .45rem}
+.highlights p{margin-top:.6rem;font-size:.875rem;line-height:1.35}
+
 footer{padding-block:2.5rem 3rem}
 footer p{font-size:1.1875rem}
 
 @supports (view-transition-name:a){::view-transition-group(slide){animation-duration:.38s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}}
 @media (max-width:900px){
+  .highlights ul{grid-template-columns:repeat(3,minmax(0,1fr))}
   .hero{grid-template-columns:clamp(104px,26vw,200px) 1fr;grid-template-areas:"photo text" "logos logos";gap:1rem clamp(1rem,3.5vw,2rem);padding-block:1.25rem 2.5rem}
   .logos{flex-direction:row;align-items:center;gap:2rem;margin-top:.75rem}.logo{flex:0 1 180px}
   .body{grid-template-columns:1fr;gap:1.5rem}.words{position:static;order:-1}
 }
 @media (max-width:560px){
+  .highlights{padding-top:2.25rem}.highlights ul{gap:1.25rem .85rem}.highlights p{font-size:.8125rem}
   .wrap{width:calc(100% - 2.5rem)}
   .intro{align-self:start}.blurb{margin-top:.75rem;line-height:1.5}.links{margin-top:1.1rem;gap:.6rem 1.1rem}.resume{padding:.6rem 1rem}
   .portrait .hint{left:.35rem;bottom:.35rem;font-size:.6875rem}
@@ -122,6 +132,11 @@ footer p{font-size:1.1875rem}
 <section class="projects" aria-labelledby="ph">
   <div class="wrap"><h2 id="ph">Projects</h2><p>Select one to see the full project.</p></div>
   <ul class="track" id="track"></ul>
+</section>
+
+<section class="highlights wrap" aria-labelledby="hh">
+  <h2 id="hh">Other highlights</h2>
+  <ul id="highlights"></ul>
 </section>
 </main>
 
@@ -254,6 +269,21 @@ const PROJECTS = [
     ]
   }
 ];
+
+/* =====================================================================
+   OTHER HIGHLIGHTS: the small pictures near the bottom.
+   photo   : "squash" looks for a picture named squash in the images folder.
+   caption : the line underneath.
+   crop    : the part to keep in view: "center", "top", "bottom", "left" or "right".
+   ===================================================================== */
+const HIGHLIGHTS = [
+  { photo: "squash", caption: "McMaster squash team, Jesters competition", crop: "center" },
+  { photo: "debate", caption: "Second place, McMaster Engineering Competition debate", crop: "center" },
+  { photo: "scuba",  caption: "Open Water scuba diving licence", crop: "center" },
+  { photo: "egyptian-association", caption: "Founder and president, Egyptian Association at McGill", crop: "center" },
+  { photo: "piano",  caption: "ABRSM Grade 7 piano", crop: "center" },
+  { photo: "council", caption: "First-year council, McMaster", crop: "center" }
+];
 /* ================= End of the part you need to edit ================= */
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -291,6 +321,13 @@ document.querySelectorAll("[data-logo]").forEach(async box => {
   box.classList.add("empty"); box.textContent = `Add logo: ${name}`;
   const u = await find(name);
   if (u) { box.classList.remove("empty"); showPhoto(box, u, box.dataset.alt); }
+});
+
+HIGHLIGHTS.forEach(h => {
+  const li = el("li"), pic = el("div", "pic");
+  standIn(pic, h.photo);
+  find(h.photo).then(u => { if (u) { showPhoto(pic, u, ""); pic.firstChild.style.objectPosition = h.crop || "center"; } });
+  li.append(pic, el("p", "", h.caption)); $("#highlights").append(li);
 });
 
 /* Carousel. The list is repeated so it can go round forever without rewinding. */
