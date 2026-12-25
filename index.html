@@ -7,14 +7,11 @@
 <meta name="description" content="Projects by Marine Sharafeldin, a mechanical engineering student at McMaster with a physiology degree from McGill.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/schibsted-grotesk@5/index.css">
 <style>
-/* ---------- COLOURS: change these to restyle the whole site ---------- */
+/* ---------- SITE COLOURS (each project's own colour is set in the project list further down) ---------- */
 :root{
   --ink:#241b47;        /* text and the dark band */
   --violet:#5b45a8;     /* links and buttons */
   --paper:#ffffff;      /* page background */
-  --label-mechanical:#f7afc5;
-  --label-biomedical:#c9c0f3;
-  --label-community:#f5d978;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -46,42 +43,35 @@ h1{font-size:clamp(1.75rem,5.4vw,4.25rem);line-height:.98;letter-spacing:-.035em
 
 /* ---------- Carousel ---------- */
 .projects{background:var(--ink);color:#fff;padding-block:3rem 4rem}
-.bar{display:flex;align-items:end;justify-content:space-between;gap:1.5rem}
 h2{font-size:2rem;line-height:1.1;letter-spacing:-.02em;font-weight:750}
-.bar p{margin-top:.4rem;color:#d5cff0}
-.arrows{display:flex;gap:.5rem}
-.arrows button,.close,.step button{background:none;border:1.5px solid currentColor;border-radius:4px}
-.arrows button{width:48px;height:48px;display:grid;place-items:center}
-.arrows button:hover:not(:disabled){background:#fff;color:var(--ink)}
-.arrows button:disabled{opacity:.35;cursor:default}
-.track{list-style:none;display:flex;gap:1.25rem;margin-top:2rem;overflow-x:auto;scroll-snap-type:x proximity;
-  --edge:max(1.5rem,(100vw - 1180px)/2);padding:.5rem var(--edge) 1.25rem;scroll-padding-inline:var(--edge);scrollbar-color:#7d6bc4 transparent}
-.track li{flex:0 0 min(300px,78vw);scroll-snap-align:start}
+.projects .wrap p{margin-top:.4rem;color:#d5cff0}
+.close,.step button{background:none;border:1.5px solid currentColor;border-radius:4px}
+.track{list-style:none;display:flex;margin-top:2rem;overflow-x:auto;scroll-snap-type:x proximity;
+  --edge:max(1.5rem,(100vw - 1180px)/2);padding:.5rem 0;scroll-padding-inline:var(--edge);scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track li{flex:0 0 calc(min(300px,78vw) + 1.25rem);padding-right:1.25rem;scroll-snap-align:start}
 .slide{display:flex;flex-direction:column;width:100%;height:100%;padding:0;border:0;border-radius:4px;overflow:hidden;background:#fff;color:var(--ink);text-align:left}
 .slide .pic{width:100%;aspect-ratio:4/5}
 .slide:hover .pic img,.slide:hover .pic svg{filter:saturate(1.25)}
-.label{display:block;background:var(--label);padding:1rem 1.1rem 1.05rem;width:100%;flex:1}
+.label{display:block;background:var(--label);color:var(--on-label);padding:1rem 1.1rem 1.05rem;width:100%;flex:1}
 .label strong{display:block;font-size:1.25rem;line-height:1.15;letter-spacing:-.01em;font-weight:750;text-wrap:balance}
 .label span{display:block;margin-top:.4rem;font-size:.9375rem;line-height:1.35}
-.mechanical{--label:var(--label-mechanical)}
-.biomedical{--label:var(--label-biomedical)}
-.community{--label:var(--label-community)}
 
 /* ---------- Expanded project ---------- */
 dialog{width:min(1060px,100vw - 2rem);max-width:none;max-height:calc(100dvh - 2rem);padding:0;border:0;border-radius:6px;background:#fff;color:var(--ink);overflow:auto;overscroll-behavior:contain}
 dialog::backdrop{background:rgb(24 16 52/.78)}
-dialog header{position:sticky;top:0;z-index:2;background:var(--label);display:flex;justify-content:space-between;align-items:start;gap:1rem;padding:1.25rem 1.5rem}
-dialog h3{font-size:clamp(1.5rem,3.2vw,2.1rem);line-height:1.08;letter-spacing:-.02em;font-weight:800;outline:0}
+dialog header{position:sticky;top:0;z-index:2;background:var(--label);color:var(--on-label);display:flex;justify-content:space-between;align-items:start;gap:1rem;padding:1.25rem 1.5rem}
+dialog h3{font-size:clamp(1.5rem,3.2vw,2.1rem);line-height:1.08;letter-spacing:-.02em;font-weight:800}
+dialog h3:focus-visible{outline:0}
 dialog header p{margin-top:.35rem}
 .close{flex:none;padding:.45rem .9rem;font-weight:650}
-.close:hover,.step button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
-.body{display:grid;grid-template-columns:1.1fr 1fr;gap:2rem;padding:1.5rem}
+.close:hover{background:var(--on-label);color:var(--label);border-color:var(--on-label)}
+.step button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.body{display:grid;grid-template-columns:1.5fr 1fr;gap:2rem;padding:1.5rem;align-items:start}
+.words{position:sticky;top:10.5rem}
+.photos{display:grid;gap:1rem}
+.photos img{display:block;width:auto;max-width:100%;height:auto;max-height:85vh;margin-inline:auto;border-radius:3px}
 .main{aspect-ratio:4/3;border-radius:3px}
-.main img{object-fit:contain;background:#f3f1fa}
-.thumbs{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
-.thumbs button{width:72px;height:56px;padding:0;border:2px solid transparent;border-radius:3px;overflow:hidden;background:none}
-.thumbs button[aria-current=true]{border-color:var(--violet)}
-.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
 .summary{font-size:1.1875rem;line-height:1.5}
 .body h4{margin:1.5rem 0 .5rem;font-size:1rem;font-weight:750}
 .body ul{padding-left:1.15rem}
@@ -95,7 +85,7 @@ footer p{font-size:1.1875rem}
 @supports (view-transition-name:a){::view-transition-group(slide){animation-duration:.38s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}}
 @media (max-width:900px){
   .hero{grid-template-columns:clamp(104px,26vw,200px) 1fr;gap:1rem clamp(1rem,3.5vw,2rem);padding-block:1.25rem 2.5rem}
-  .body{grid-template-columns:1fr;gap:1.25rem}
+  .body{grid-template-columns:1fr;gap:1.5rem}.words{position:static;order:-1}
 }
 @media (max-width:560px){
   .wrap{width:calc(100% - 2.5rem)}
@@ -128,14 +118,7 @@ footer p{font-size:1.1875rem}
 </section>
 
 <section class="projects" aria-labelledby="ph">
-  <div class="bar wrap">
-    <div><h2 id="ph">Projects</h2><p>Select one to see the full project.</p></div>
-    <div class="arrows">
-      <button id="play"></button>
-      <button id="prev" aria-label="Scroll projects back"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12.5 4 6.5 10l6 6"/></svg></button>
-      <button id="next" aria-label="Scroll projects forward"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="m7.5 4 6 6-6 6"/></svg></button>
-    </div>
-  </div>
+  <div class="wrap"><h2 id="ph">Projects</h2><p>Select one to see the full project.</p></div>
   <ul class="track" id="track"></ul>
 </section>
 </main>
@@ -149,15 +132,21 @@ footer p{font-size:1.1875rem}
    YOUR PROJECTS: edit the words between the quotes.
    photo : photos are found by name in the images folder.
            "marble-game" looks for marble-game-1, marble-game-2, and so on.
-           Number 1 is the carousel cover. The rest appear when it opens.
-   kind  : "mechanical", "biomedical" or "community" (sets the label colour)
+           Number 1 is the carousel cover. When the project opens, all of them
+           appear in order, uncropped, in one scrolling column.
+   color : this project's colour. Use any hex code, e.g. "#a8dcc5".
+           The text on it turns light or dark by itself so it stays readable.
+   crop  : how photo 1 fits its carousel card if the shape is different.
+           "center", "top", "bottom", "left" or "right" = the part to keep in view.
+           "none" = show the whole photo, with the project colour around it.
    To add a project, copy one { ... }, block, paste it, and change it.
    The order here is the order in the carousel.
    ===================================================================== */
 const PROJECTS = [
   {
     photo: "marble-game",
-    kind: "mechanical",
+    color: "#f7afc5",
+    crop: "center",
     title: "Marble balancing desk toy",
     org: "MDL Designathon",
     role: "First place, team project",
@@ -170,7 +159,8 @@ const PROJECTS = [
   },
   {
     photo: "anti-torsion-bars",
-    kind: "mechanical",
+    color: "#f7afc5",
+    crop: "center",
     title: "Front and rear anti-torsion bars",
     org: "McMaster Formula Electric",
     role: "Chassis and suspension design member, in progress",
@@ -182,7 +172,8 @@ const PROJECTS = [
   },
   {
     photo: "artificial-placenta",
-    kind: "biomedical",
+    color: "#c9c0f3",
+    crop: "center",
     title: "Neonatal artificial placenta",
     org: "Dr. Ravi's lab",
     role: "Undergraduate researcher, in progress",
@@ -194,7 +185,8 @@ const PROJECTS = [
   },
   {
     photo: "roll-hoop",
-    kind: "mechanical",
+    color: "#f7afc5",
+    crop: "center",
     title: "Pushbar and roll hoop mounting",
     org: "McMaster Formula Electric",
     role: "Chassis and suspension design member",
@@ -207,7 +199,8 @@ const PROJECTS = [
   },
   {
     photo: "sarcoma-pipeline",
-    kind: "biomedical",
+    color: "#c9c0f3",
+    crop: "center",
     title: "Sarcoma biomarker pipeline",
     org: "Qalam Health Solutions",
     role: "ML intern, June 2026 to present",
@@ -220,7 +213,8 @@ const PROJECTS = [
   },
   {
     photo: "buildathon",
-    kind: "community",
+    color: "#f5d978",
+    crop: "center",
     title: "Quebec's first biotech Buildathon",
     org: "Nova Biotechnology McGill",
     role: "Buildathon director, February to September 2026",
@@ -233,7 +227,8 @@ const PROJECTS = [
   },
   {
     photo: "kidney-segmentation",
-    kind: "biomedical",
+    color: "#c9c0f3",
+    crop: "center",
     title: "AI kidney segmentation",
     org: "University of Louisville",
     role: "Research volunteer",
@@ -244,7 +239,8 @@ const PROJECTS = [
   },
   {
     photo: "robotics-challenge",
-    kind: "community",
+    color: "#f5d978",
+    crop: "center",
     title: "High school robotics capstone",
     org: "Jetson Infinity",
     role: "AI and robotics facilitator, March to July 2025",
@@ -270,12 +266,6 @@ const find = name => found[name] ??= (async () => {
   }
   return null;
 })();
-async function gallery(name) {
-  const urls = [];
-  for (let n = 1; n <= 12; n++) { const u = await find(`${name}-${n}`); if (!u) break; urls.push(u); }
-  return urls;
-}
-
 /* Stained-tissue pattern shown wherever a photo hasn't been added yet. */
 function tissue(seedText) {
   let s = [...seedText].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
@@ -301,69 +291,81 @@ document.querySelectorAll("[data-logo]").forEach(async box => {
   if (u) { box.classList.remove("empty"); showPhoto(box, u, box.dataset.alt); }
 });
 
-/* Carousel */
-const track = $("#track"), dlg = $("#dlg"), cards = [];
-PROJECTS.forEach((p, i) => {
-  const b = el("button", `slide ${p.kind}`), label = el("span", "label"), pic = el("span", "pic");
-  label.append(el("strong", "", p.title), el("span", "", p.org));
-  standIn(pic, `${p.photo}-1`);
-  find(`${p.photo}-1`).then(u => u && showPhoto(pic, u, ""));
-  b.append(label, pic); b.setAttribute("aria-haspopup", "dialog");
-  b.onclick = () => open(i);
-  const li = el("li"); li.append(b); track.append(li); cards.push(b);
-});
+/* Carousel. The list is repeated so it can go round forever without rewinding. */
+const SECONDS_PER_PROJECT = 1.5;
+const track = $("#track"), dlg = $("#dlg"), N = PROJECTS.length, cards = [];
 const calm = matchMedia("(prefers-reduced-motion:reduce)");
-const scrollCards = d => track.scrollBy({ left: d * Math.max(320, track.clientWidth * .6), behavior: calm.matches ? "auto" : "smooth" });
-$("#prev").onclick = () => scrollCards(-1);
-$("#next").onclick = () => scrollCards(1);
-const arrows = () => { $("#prev").disabled = track.scrollLeft < 4; $("#next").disabled = track.scrollLeft > track.scrollWidth - track.clientWidth - 4; };
-track.addEventListener("scroll", arrows, { passive: true }); addEventListener("resize", arrows); arrows();
-
-/* Auto-scroll: moves one project along every few seconds, then loops back to the start.
-   It waits while someone is pointing at, touching or tabbing through the projects. */
-const SECONDS_PER_PROJECT = 3.5;
-const play = $("#play");
-let playing = !calm.matches, restUntil = 0;
-const drawPlay = () => {
-  play.setAttribute("aria-label", playing ? "Pause auto-scroll" : "Start auto-scroll");
-  play.innerHTML = `<svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="${playing ? "M5 4h3.5v12H5zM11.5 4H15v12h-3.5z" : "M6 3.5v13l10.5-6.5z"}"/></svg>`;
-};
-play.onclick = () => { playing = !playing; drawPlay(); };
-drawPlay();
-const rest = () => { restUntil = Date.now() + 6000; };
-["pointerdown", "touchmove", "wheel"].forEach(e => track.addEventListener(e, rest, { passive: true }));
-$("#prev").addEventListener("click", rest); $("#next").addEventListener("click", rest);
+function paint(box, p) {
+  const [r, g, b] = [1, 3, 5].map(k => { const v = parseInt(p.color.slice(k, k + 2), 16) / 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; });
+  box.style.setProperty("--label", p.color);
+  box.style.setProperty("--on-label", .2126 * r + .7152 * g + .0722 * b > .24 ? "#241b47" : "#ffffff");
+}
+function addSet(real) {
+  PROJECTS.forEach((p, i) => {
+    const b = el("button", "slide"), label = el("span", "label"), pic = el("span", "pic"), li = el("li");
+    label.append(el("strong", "", p.title), el("span", "", p.org));
+    paint(b, p); standIn(pic, `${p.photo}-1`);
+    find(`${p.photo}-1`).then(u => {
+      if (!u) return;
+      showPhoto(pic, u, "");
+      if (p.crop === "none") { pic.firstChild.style.objectFit = "contain"; pic.style.background = p.color; }
+      else pic.firstChild.style.objectPosition = p.crop || "center";
+    });
+    b.append(label, pic); b.setAttribute("aria-haspopup", "dialog");
+    b.onclick = () => open(i, b);
+    if (real) cards.push(b); else { li.setAttribute("aria-hidden", "true"); b.tabIndex = -1; }
+    li.append(b); track.append(li);
+  });
+}
+addSet(false); addSet(true); addSet(false);
+const cardWidth = () => track.children[1].getBoundingClientRect().left - track.children[0].getBoundingClientRect().left;
+const edge = () => parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0;
+while (track.scrollWidth < cardWidth() * N * 2 + innerWidth * 2) addSet(false);
+/* Slips back by exactly one full list when needed. The view is identical, so it can't be seen. */
+function wrapAround() {
+  const set = cardWidth() * N, start = set - edge();
+  if (track.scrollLeft >= start + set - 2) track.scrollLeft -= set;
+  else if (track.scrollLeft < start - 2) track.scrollLeft += set;
+}
+const toCard = (n, behavior) => track.scrollTo({ left: n * cardWidth() - edge(), behavior });
+toCard(N, "instant");
+let restUntil = 0, settle;
+const rest = ms => { restUntil = Date.now() + ms; };
+["pointerdown", "touchmove", "wheel"].forEach(e => track.addEventListener(e, () => rest(2500), { passive: true }));
+track.addEventListener("focusin", () => { if (track.querySelector(":focus-visible")) rest(8000); });
+track.addEventListener("scroll", () => { clearTimeout(settle); settle = setTimeout(wrapAround, 160); }, { passive: true });
+addEventListener("resize", () => { if (!dlg.open) toCard(N, "instant"); });
+/* Moves along by itself, waiting while someone points at or touches a project. */
 setInterval(() => {
-  if (!playing || dlg.open || document.hidden || Date.now() < restUntil) return;
+  if (calm.matches || dlg.open || document.hidden || Date.now() < restUntil) return;
   if (matchMedia("(hover:hover)").matches && track.matches(":hover")) return;
-  if (track.querySelector(":focus-visible")) return;
-  const behavior = calm.matches ? "auto" : "smooth";
-  const atEnd = track.scrollLeft > track.scrollWidth - track.clientWidth - 4;
-  if (atEnd) track.scrollTo({ left: 0, behavior });
-  else track.scrollBy({ left: cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left, behavior });
+  wrapAround();
+  toCard(Math.round((track.scrollLeft + edge()) / cardWidth()) + 1, "smooth");
 }, SECONDS_PER_PROJECT * 1000);
 
 /* Expanded project */
-let current = 0;
+let current = 0, origin = null;
 function fill(i) {
-  current = i; const p = PROJECTS[i]; dlg.className = p.kind;
+  current = i; const p = PROJECTS[i]; paint(dlg, p);
   const head = el("header"), names = el("div"), h = el("h3", "", p.title), close = el("button", "close", "Close");
   h.id = "dt"; h.tabIndex = -1; close.onclick = shut;
   names.append(h, el("p", "", p.org), el("p", "", p.role)); head.append(names, close);
-  const left = el("div"), main = el("div", "pic main"), thumbs = el("div", "thumbs");
-  standIn(main, `${p.photo}-1`); left.append(main, thumbs);
-  gallery(p.photo).then(urls => {
-    if (!urls.length) return;
-    const show = n => { showPhoto(main, urls[n], `${p.title}, photo ${n + 1} of ${urls.length}`); [...thumbs.children].forEach((t, k) => t.setAttribute("aria-current", k === n)); };
-    if (urls.length > 1) urls.forEach((u, n) => { const t = el("button"), im = el("img"); im.src = u; im.alt = ""; t.append(im); t.setAttribute("aria-label", `Show photo ${n + 1}`); t.onclick = () => show(n); thumbs.append(t); });
-    show(0);
-  });
-  const right = el("div"), ul = el("ul");
+  const photos = el("div", "photos"), empty = el("div", "pic main");
+  standIn(empty, `${p.photo}-1`); photos.append(empty);
+  (async () => {
+    for (let n = 1; n <= 100; n++) {
+      const u = await find(`${p.photo}-${n}`);
+      if (!u || !photos.isConnected && n > 1) return;
+      const im = el("img"); im.src = u; im.alt = `${p.title}, photo ${n}`;
+      if (n === 1) photos.replaceChildren(im); else photos.append(im);
+    }
+  })();
+  const words = el("div", "words"), ul = el("ul");
   p.did.forEach(d => ul.append(el("li", "", d)));
-  right.append(el("p", "summary", p.summary), el("h4", "", "What I did"), ul);
-  const body = el("div", "body"); body.append(left, right);
+  words.append(el("p", "summary", p.summary), el("h4", "", "What I did"), ul);
+  const body = el("div", "body"); body.append(photos, words);
   const step = el("div", "step");
-  [["Previous project", -1], ["Next project", 1]].forEach(([t, d]) => { const b = el("button", "", t); b.onclick = () => { fill((current + d + PROJECTS.length) % PROJECTS.length); dlg.scrollTop = 0; $("#dt").focus(); }; step.append(b); });
+  [["Previous project", -1], ["Next project", 1]].forEach(([t, d]) => { const b = el("button", "", t); b.onclick = () => { fill((current + d + N) % N); origin = null; dlg.scrollTop = 0; $("#dt").focus(); }; step.append(b); });
   dlg.replaceChildren(head, body, step);
   setHash("#" + p.photo);
 }
@@ -375,10 +377,12 @@ function morph(from, to, change) {
   const t = document.startViewTransition(() => { from.style.viewTransitionName = ""; change(); to.style.viewTransitionName = "slide"; });
   t.finished.finally(() => { to.style.viewTransitionName = ""; });
 }
-function open(i) { morph(cards[i], dlg, () => { fill(i); dlg.showModal(); dlg.scrollTop = 0; $("#dt").focus(); document.documentElement.style.overflow = "hidden"; }); }
+function open(i, from) { origin = from || cards[i]; morph(origin, dlg, () => { fill(i); dlg.showModal(); dlg.scrollTop = 0; $("#dt").focus(); document.documentElement.style.overflow = "hidden"; }); }
 function shut() {
-  const c = cards[current];
-  morph(dlg, c, () => { dlg.close(); document.documentElement.style.overflow = ""; c.scrollIntoView({ block: "nearest", inline: "nearest" }); c.focus({ preventScroll: true }); setHash(""); });
+  if (!origin) { origin = cards[current]; toCard(N + current, "instant"); }
+  const c = origin;
+  morph(dlg, c, () => { dlg.close(); document.documentElement.style.overflow = ""; c.focus({ preventScroll: true }); setHash(""); });
+  rest(1500);
 }
 dlg.addEventListener("cancel", e => { e.preventDefault(); shut(); });
 dlg.addEventListener("click", e => { if (e.target === dlg) shut(); });
