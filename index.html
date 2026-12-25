@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marine Sharafeldin, mechanical engineering portfolio</title>
+<meta name="description" content="Projects by Marine Sharafeldin, a mechanical engineering student at McMaster with a physiology degree from McGill.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/schibsted-grotesk@5/index.css">
+<style>
+/* ---------- COLOURS: change these to restyle the whole site ---------- */
+:root{
+  --ink:#241b47;        /* text and the dark band */
+  --violet:#5b45a8;     /* links and buttons */
+  --paper:#ffffff;      /* page background */
+  --label-mechanical:#f7afc5;
+  --label-biomedical:#c9c0f3;
+  --label-community:#f5d978;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 "Schibsted Grotesk Variable",system-ui,sans-serif}
+h1,h2,h3,p,ul{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--violet)}
+:focus-visible{outline:3px solid #e0558a;outline-offset:3px}
+.wrap{width:min(1180px,100% - 3rem);margin-inline:auto}
+
+/* ---------- Top: photo, blurb, logos ---------- */
+.hero{display:grid;grid-template-columns:240px 1fr;grid-template-areas:"logos logos" "photo text";gap:1.25rem 3rem;padding-block:2rem 3.5rem}
+.portrait{grid-area:photo;aspect-ratio:4/5;border-radius:4px}
+.intro{grid-area:text;align-self:center}
+h1{font-size:clamp(1.75rem,5.4vw,4.25rem);line-height:.98;letter-spacing:-.035em;font-weight:800;text-wrap:balance}
+.blurb{margin-top:1.5rem;max-width:36em;font-size:clamp(1rem,1.6vw,1.1875rem)}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.5rem;margin-top:2rem}
+.resume{background:var(--violet);color:#fff;text-decoration:none;font-weight:650;padding:.75rem 1.35rem;border-radius:4px}
+.resume:hover{background:var(--ink)}
+.logos{grid-area:logos;display:flex;align-items:center;gap:1rem}
+.logo{height:48px;display:grid;place-items:center}
+.logo img{height:48px;width:auto;max-width:130px;object-fit:contain;display:block}
+.logo.empty{border:1.5px dashed #a79fc9;border-radius:4px;font-size:.75rem;line-height:1.25;text-align:center;padding:.3rem .6rem;color:#5d5483}
+
+/* ---------- Pictures and their stand-ins ---------- */
+.pic{position:relative;overflow:hidden;background:#fbe3eb}
+.pic svg,.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pic .hint{position:absolute;left:.75rem;bottom:.75rem;background:#fff;color:var(--ink);font-size:.8125rem;line-height:1.3;padding:.35rem .6rem;border-radius:3px}
+
+/* ---------- Carousel ---------- */
+.projects{background:var(--ink);color:#fff;padding-block:3rem 4rem}
+.bar{display:flex;align-items:end;justify-content:space-between;gap:1.5rem}
+h2{font-size:2rem;line-height:1.1;letter-spacing:-.02em;font-weight:750}
+.bar p{margin-top:.4rem;color:#d5cff0}
+.arrows{display:flex;gap:.5rem}
+.arrows button,.close,.step button{background:none;border:1.5px solid currentColor;border-radius:4px}
+.arrows button{width:48px;height:48px;display:grid;place-items:center}
+.arrows button:hover:not(:disabled){background:#fff;color:var(--ink)}
+.arrows button:disabled{opacity:.35;cursor:default}
+.track{list-style:none;display:flex;gap:1.25rem;margin-top:2rem;overflow-x:auto;scroll-snap-type:x proximity;
+  --edge:max(1.5rem,(100vw - 1180px)/2);padding:.5rem var(--edge) 1.25rem;scroll-padding-inline:var(--edge);scrollbar-color:#7d6bc4 transparent}
+.track li{flex:0 0 min(300px,78vw);scroll-snap-align:start}
+.slide{display:flex;flex-direction:column;width:100%;height:100%;padding:0;border:0;border-radius:4px;overflow:hidden;background:#fff;color:var(--ink);text-align:left}
+.slide .pic{width:100%;aspect-ratio:4/5}
+.slide:hover .pic img,.slide:hover .pic svg{filter:saturate(1.25)}
+.label{display:block;background:var(--label);padding:1rem 1.1rem 1.05rem;width:100%;flex:1}
+.label strong{display:block;font-size:1.25rem;line-height:1.15;letter-spacing:-.01em;font-weight:750;text-wrap:balance}
+.label span{display:block;margin-top:.4rem;font-size:.9375rem;line-height:1.35}
+.mechanical{--label:var(--label-mechanical)}
+.biomedical{--label:var(--label-biomedical)}
+.community{--label:var(--label-community)}
+
+/* ---------- Expanded project ---------- */
+dialog{width:min(1060px,100vw - 2rem);max-width:none;max-height:calc(100dvh - 2rem);padding:0;border:0;border-radius:6px;background:#fff;color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgb(24 16 52/.78)}
+dialog header{position:sticky;top:0;z-index:2;background:var(--label);display:flex;justify-content:space-between;align-items:start;gap:1rem;padding:1.25rem 1.5rem}
+dialog h3{font-size:clamp(1.5rem,3.2vw,2.1rem);line-height:1.08;letter-spacing:-.02em;font-weight:800;outline:0}
+dialog header p{margin-top:.35rem}
+.close{flex:none;padding:.45rem .9rem;font-weight:650}
+.close:hover,.step button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.body{display:grid;grid-template-columns:1.1fr 1fr;gap:2rem;padding:1.5rem}
+.main{aspect-ratio:4/3;border-radius:3px}
+.main img{object-fit:contain;background:#f3f1fa}
+.thumbs{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
+.thumbs button{width:72px;height:56px;padding:0;border:2px solid transparent;border-radius:3px;overflow:hidden;background:none}
+.thumbs button[aria-current=true]{border-color:var(--violet)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.summary{font-size:1.1875rem;line-height:1.5}
+.body h4{margin:1.5rem 0 .5rem;font-size:1rem;font-weight:750}
+.body ul{padding-left:1.15rem}
+.body li+li{margin-top:.5rem}
+.step{display:flex;justify-content:space-between;gap:1rem;padding:0 1.5rem 1.5rem}
+.step button{padding:.6rem 1rem;font-weight:600}
+
+footer{padding-block:2.5rem 3rem}
+footer p{font-size:1.1875rem}
+
+@supports (view-transition-name:a){::view-transition-group(slide){animation-duration:.38s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}}
+@media (max-width:900px){
+  .hero{grid-template-columns:clamp(104px,26vw,200px) 1fr;gap:1rem clamp(1rem,3.5vw,2rem);padding-block:1.25rem 2.5rem}
+  .body{grid-template-columns:1fr;gap:1.25rem}
+}
+@media (max-width:560px){
+  .wrap{width:calc(100% - 2.5rem)}
+  .intro{align-self:start}.blurb{margin-top:.75rem;line-height:1.5}.links{margin-top:1.1rem;gap:.6rem 1.1rem}.resume{padding:.6rem 1rem}
+  .logo{height:36px}.logo img{height:36px}.portrait .hint{left:.35rem;bottom:.35rem;font-size:.6875rem}
+  .body{padding:1.1rem}dialog header{padding:1rem 1.1rem}.step{padding:0 1.1rem 1.1rem}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+</style>
+</head>
+<body>
+
+<main>
+<!-- ================= TOP OF PAGE: edit your name and blurb here ================= -->
+<section class="hero wrap">
+  <div class="logos">
+    <div class="logo" data-logo="mcmaster" data-alt="McMaster University"></div>
+    <div class="logo" data-logo="mcgill" data-alt="McGill University"></div>
+  </div>
+  <div class="pic portrait" data-photo="portrait" data-alt="Marine Sharafeldin"></div>
+  <div class="intro">
+    <h1>Marine Sharafeldin</h1>
+    <p class="blurb">I'm a mechanical engineering student at McMaster with a physiology degree from McGill. My projects run from race car suspension to a microfluidic platform for pre-term babies. I'm available from May 2027.</p>
+    <div class="links">
+      <a class="resume" href="resume.pdf" target="_blank" rel="noopener">View my resume</a>
+      <a href="https://linkedin.com/in/marinsharafeldin" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:Marinehafez@gmail.com">Email me</a>
+    </div>
+  </div>
+</section>
+
+<section class="projects" aria-labelledby="ph">
+  <div class="bar wrap">
+    <div><h2 id="ph">Projects</h2><p>Select one to see the full project.</p></div>
+    <div class="arrows">
+      <button id="play"></button>
+      <button id="prev" aria-label="Scroll projects back"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12.5 4 6.5 10l6 6"/></svg></button>
+      <button id="next" aria-label="Scroll projects forward"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="m7.5 4 6 6-6 6"/></svg></button>
+    </div>
+  </div>
+  <ul class="track" id="track"></ul>
+</section>
+</main>
+
+<footer class="wrap"><p>Want to talk about a project or a role? <a href="mailto:Marinehafez@gmail.com">Marinehafez@gmail.com</a></p></footer>
+
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+
+<script>
+/* =====================================================================
+   YOUR PROJECTS: edit the words between the quotes.
+   photo : photos are found by name in the images folder.
+           "marble-game" looks for marble-game-1, marble-game-2, and so on.
+           Number 1 is the carousel cover. The rest appear when it opens.
+   kind  : "mechanical", "biomedical" or "community" (sets the label colour)
+   To add a project, copy one { ... }, block, paste it, and change it.
+   The order here is the order in the carousel.
+   ===================================================================== */
+const PROJECTS = [
+  {
+    photo: "marble-game",
+    kind: "mechanical",
+    title: "Marble balancing desk toy",
+    org: "MDL Designathon",
+    role: "First place, team project",
+    summary: "A desk toy that helps office workers refocus, designed and built in 24 hours.",
+    did: [
+      "Competed as a team to answer a design challenge in 24 hours.",
+      "Designed and 3D printed a marble balancing game.",
+      "Used a planetary gear system to tilt the inner frame on two axes."
+    ]
+  },
+  {
+    photo: "anti-torsion-bars",
+    kind: "mechanical",
+    title: "Front and rear anti-torsion bars",
+    org: "McMaster Formula Electric",
+    role: "Chassis and suspension design member, in progress",
+    summary: "Anti-torsion bars for the front and rear suspension of McMaster's electric race car.",
+    did: [
+      "Designing and manufacturing both the front and rear bars.",
+      "Running the vehicle dynamics calculations behind the design."
+    ]
+  },
+  {
+    photo: "artificial-placenta",
+    kind: "biomedical",
+    title: "Neonatal artificial placenta",
+    org: "Dr. Ravi's lab",
+    role: "Undergraduate researcher, in progress",
+    summary: "A dual-function microfluidic platform to assist pre-term babies.",
+    did: [
+      "Working with a mechanical engineering PhD candidate on a hybrid manufacturing process for the platform.",
+      "Making it with co-axial pneumatic polymer printing."
+    ]
+  },
+  {
+    photo: "roll-hoop",
+    kind: "mechanical",
+    title: "Pushbar and roll hoop mounting",
+    org: "McMaster Formula Electric",
+    role: "Chassis and suspension design member",
+    summary: "A more ergonomic pushbar for the car, and a check that the roll hoop mounts would hold.",
+    did: [
+      "Helped redesign the pushbar around ergonomic concerns.",
+      "Produced new designs to reduce the roll hoop height.",
+      "Ran FEA on composite balsa wood hard-points to validate the roll hoop mounting design."
+    ]
+  },
+  {
+    photo: "sarcoma-pipeline",
+    kind: "biomedical",
+    title: "Sarcoma biomarker pipeline",
+    org: "Qalam Health Solutions",
+    role: "ML intern, June 2026 to present",
+    summary: "Software that prepares data for detecting biomarkers and telling sarcoma types apart.",
+    did: [
+      "Created and coded the pre-processing pipeline.",
+      "Improving the design of the intraoperative probe.",
+      "Supporting the literature review as a research assistant."
+    ]
+  },
+  {
+    photo: "buildathon",
+    kind: "community",
+    title: "Quebec's first biotech Buildathon",
+    org: "Nova Biotechnology McGill",
+    role: "Buildathon director, February to September 2026",
+    summary: "A hands-on biotech event with over 70 attendees and industry-grade EEGs from sponsor ANT Neuro.",
+    did: [
+      "Led the organizing as director, with a team of 10.",
+      "Managed $7,000 in sponsor funds.",
+      "Brought in 10 industry professionals and partners."
+    ]
+  },
+  {
+    photo: "kidney-segmentation",
+    kind: "biomedical",
+    title: "AI kidney segmentation",
+    org: "University of Louisville",
+    role: "Research volunteer",
+    summary: "Training data for a non-invasive tool that classifies kidney stone types.",
+    did: [
+      "Manually segmented over 300 CT scans used to train the machine learning model."
+    ]
+  },
+  {
+    photo: "robotics-challenge",
+    kind: "community",
+    title: "High school robotics capstone",
+    org: "Jetson Infinity",
+    role: "AI and robotics facilitator, March to July 2025",
+    summary: "A two-week robotics challenge that takes high school students through the engineering design process.",
+    did: [
+      "Led students through the challenge and worked with teachers to keep classes engaged.",
+      "Operated and repaired the robotic arms.",
+      "Taught Python fundamentals and business models."
+    ]
+  }
+];
+/* ================= End of the part you need to edit ================= */
+
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+
+/* Finds images/NAME with any common file ending; gives null if there isn't one yet. */
+const found = {};
+const find = name => found[name] ??= (async () => {
+  for (const ext of ["jpg","png","jpeg","webp","JPG","PNG","JPEG"]) {
+    const url = `images/${name}.${ext}`;
+    if (await new Promise(r => { const i = new Image(); i.onload = () => r(true); i.onerror = () => r(false); i.src = url; })) return url;
+  }
+  return null;
+})();
+async function gallery(name) {
+  const urls = [];
+  for (let n = 1; n <= 12; n++) { const u = await find(`${name}-${n}`); if (!u) break; urls.push(u); }
+  return urls;
+}
+
+/* Stained-tissue pattern shown wherever a photo hasn't been added yet. */
+function tissue(seedText) {
+  let s = [...seedText].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+  const rnd = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+  const size = 46 + rnd() * 30, lean = rnd() * 180;
+  let out = "";
+  for (let y = -20; y < 540; y += size * .8) for (let x = -20; x < 440; x += size) {
+    const cx = x + rnd() * size * .5, cy = y + rnd() * size * .4, r = size * (.44 + rnd() * .14), a = lean + rnd() * 50;
+    out += `<g transform="translate(${cx|0} ${cy|0}) rotate(${a|0})"><ellipse rx="${r|0}" ry="${r*.74|0}" fill="hsl(${336+rnd()*14|0} 78% ${77+rnd()*10|0}%)"/><ellipse cx="${(rnd()-.5)*r*.5|0}" rx="${r*.3|0}" ry="${r*.21|0}" fill="hsl(${252+rnd()*16|0} 45% ${36+rnd()*14|0}%)"/></g>`;
+  }
+  return `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${out}</svg>`;
+}
+function standIn(box, name) { box.innerHTML = tissue(name); box.append(el("span", "hint", `Add photo: ${name}`)); }
+function showPhoto(box, url, alt) { const i = el("img"); i.src = url; i.alt = alt; box.replaceChildren(i); }
+
+const portrait = $("[data-photo]");
+standIn(portrait, "portrait");
+find("portrait").then(u => u && showPhoto(portrait, u, portrait.dataset.alt));
+document.querySelectorAll("[data-logo]").forEach(async box => {
+  const name = box.dataset.logo;
+  box.classList.add("empty"); box.textContent = `Add logo: ${name}`;
+  const u = await find(name);
+  if (u) { box.classList.remove("empty"); showPhoto(box, u, box.dataset.alt); }
+});
+
+/* Carousel */
+const track = $("#track"), dlg = $("#dlg"), cards = [];
+PROJECTS.forEach((p, i) => {
+  const b = el("button", `slide ${p.kind}`), label = el("span", "label"), pic = el("span", "pic");
+  label.append(el("strong", "", p.title), el("span", "", p.org));
+  standIn(pic, `${p.photo}-1`);
+  find(`${p.photo}-1`).then(u => u && showPhoto(pic, u, ""));
+  b.append(label, pic); b.setAttribute("aria-haspopup", "dialog");
+  b.onclick = () => open(i);
+  const li = el("li"); li.append(b); track.append(li); cards.push(b);
+});
+const calm = matchMedia("(prefers-reduced-motion:reduce)");
+const scrollCards = d => track.scrollBy({ left: d * Math.max(320, track.clientWidth * .6), behavior: calm.matches ? "auto" : "smooth" });
+$("#prev").onclick = () => scrollCards(-1);
+$("#next").onclick = () => scrollCards(1);
+const arrows = () => { $("#prev").disabled = track.scrollLeft < 4; $("#next").disabled = track.scrollLeft > track.scrollWidth - track.clientWidth - 4; };
+track.addEventListener("scroll", arrows, { passive: true }); addEventListener("resize", arrows); arrows();
+
+/* Auto-scroll: moves one project along every few seconds, then loops back to the start.
+   It waits while someone is pointing at, touching or tabbing through the projects. */
+const SECONDS_PER_PROJECT = 3.5;
+const play = $("#play");
+let playing = !calm.matches, restUntil = 0;
+const drawPlay = () => {
+  play.setAttribute("aria-label", playing ? "Pause auto-scroll" : "Start auto-scroll");
+  play.innerHTML = `<svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="${playing ? "M5 4h3.5v12H5zM11.5 4H15v12h-3.5z" : "M6 3.5v13l10.5-6.5z"}"/></svg>`;
+};
+play.onclick = () => { playing = !playing; drawPlay(); };
+drawPlay();
+const rest = () => { restUntil = Date.now() + 6000; };
+["pointerdown", "touchmove", "wheel"].forEach(e => track.addEventListener(e, rest, { passive: true }));
+$("#prev").addEventListener("click", rest); $("#next").addEventListener("click", rest);
+setInterval(() => {
+  if (!playing || dlg.open || document.hidden || Date.now() < restUntil) return;
+  if (matchMedia("(hover:hover)").matches && track.matches(":hover")) return;
+  if (track.querySelector(":focus-visible")) return;
+  const behavior = calm.matches ? "auto" : "smooth";
+  const atEnd = track.scrollLeft > track.scrollWidth - track.clientWidth - 4;
+  if (atEnd) track.scrollTo({ left: 0, behavior });
+  else track.scrollBy({ left: cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left, behavior });
+}, SECONDS_PER_PROJECT * 1000);
+
+/* Expanded project */
+let current = 0;
+function fill(i) {
+  current = i; const p = PROJECTS[i]; dlg.className = p.kind;
+  const head = el("header"), names = el("div"), h = el("h3", "", p.title), close = el("button", "close", "Close");
+  h.id = "dt"; h.tabIndex = -1; close.onclick = shut;
+  names.append(h, el("p", "", p.org), el("p", "", p.role)); head.append(names, close);
+  const left = el("div"), main = el("div", "pic main"), thumbs = el("div", "thumbs");
+  standIn(main, `${p.photo}-1`); left.append(main, thumbs);
+  gallery(p.photo).then(urls => {
+    if (!urls.length) return;
+    const show = n => { showPhoto(main, urls[n], `${p.title}, photo ${n + 1} of ${urls.length}`); [...thumbs.children].forEach((t, k) => t.setAttribute("aria-current", k === n)); };
+    if (urls.length > 1) urls.forEach((u, n) => { const t = el("button"), im = el("img"); im.src = u; im.alt = ""; t.append(im); t.setAttribute("aria-label", `Show photo ${n + 1}`); t.onclick = () => show(n); thumbs.append(t); });
+    show(0);
+  });
+  const right = el("div"), ul = el("ul");
+  p.did.forEach(d => ul.append(el("li", "", d)));
+  right.append(el("p", "summary", p.summary), el("h4", "", "What I did"), ul);
+  const body = el("div", "body"); body.append(left, right);
+  const step = el("div", "step");
+  [["Previous project", -1], ["Next project", 1]].forEach(([t, d]) => { const b = el("button", "", t); b.onclick = () => { fill((current + d + PROJECTS.length) % PROJECTS.length); dlg.scrollTop = 0; $("#dt").focus(); }; step.append(b); });
+  dlg.replaceChildren(head, body, step);
+  setHash("#" + p.photo);
+}
+function setHash(h) { try { history.replaceState(null, "", h || location.pathname + location.search); } catch {} }
+/* Grows the card into the project (and back) in browsers that support it. */
+function morph(from, to, change) {
+  if (!document.startViewTransition || calm.matches) return change();
+  from.style.viewTransitionName = "slide";
+  const t = document.startViewTransition(() => { from.style.viewTransitionName = ""; change(); to.style.viewTransitionName = "slide"; });
+  t.finished.finally(() => { to.style.viewTransitionName = ""; });
+}
+function open(i) { morph(cards[i], dlg, () => { fill(i); dlg.showModal(); dlg.scrollTop = 0; $("#dt").focus(); document.documentElement.style.overflow = "hidden"; }); }
+function shut() {
+  const c = cards[current];
+  morph(dlg, c, () => { dlg.close(); document.documentElement.style.overflow = ""; c.scrollIntoView({ block: "nearest", inline: "nearest" }); c.focus({ preventScroll: true }); setHash(""); });
+}
+dlg.addEventListener("cancel", e => { e.preventDefault(); shut(); });
+dlg.addEventListener("click", e => { if (e.target === dlg) shut(); });
+const linked = PROJECTS.findIndex(p => "#" + p.photo === location.hash);
+if (linked >= 0) open(linked);
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+Put your pictures in this folder using these names.
+.jpg, .jpeg, .png and .webp all work. iPhone .HEIC files do not: export them as JPG first.
+Use lowercase letters and dashes exactly as shown.
+
+portrait               your photo (tall works best, about 4:5)
+mcmaster               McMaster logo (transparent PNG looks best)
+mcgill                 McGill logo
+
+marble-game-1          marble balancing desk toy
+anti-torsion-bars-1    front and rear anti-torsion bars
+artificial-placenta-1  neonatal artificial placenta
+roll-hoop-1            pushbar and roll hoop mounting
+sarcoma-pipeline-1     sarcoma biomarker pipeline
+buildathon-1           Buildathon
+kidney-segmentation-1  AI kidney segmentation
+robotics-challenge-1   high school robotics capstone
+
+Number 1 is the carousel cover. For more photos in the same project, keep
+counting without gaps: marble-game-2, marble-game-3, up to 12.
